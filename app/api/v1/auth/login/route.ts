@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { loginSchema } from '@/features/auth/schemas/auth.schema'
 import { loginUser } from '@/features/auth/services/auth.service'
+import { AUTH_COOKIE_NAME } from '@/features/auth/constants'
 
 export async function POST(request: Request) {
   try {
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     )
 
     response.cookies.set({
-      name: 'auth_token',
+      name: AUTH_COOKIE_NAME,
       value: token,
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

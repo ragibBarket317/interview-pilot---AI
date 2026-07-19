@@ -69,3 +69,25 @@ export async function loginUser(input: LoginInput) {
     },
   }
 }
+
+export async function getCurrentUser(userId: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id: userId,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      avatarUrl: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  })
+
+  if (!user) {
+    throw new Error('Unauthorized')
+  }
+
+  return user
+}

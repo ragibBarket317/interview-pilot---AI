@@ -1,4 +1,5 @@
 import jwt, { SignOptions } from 'jsonwebtoken'
+import type { AuthJwtPayload } from '../types'
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET
@@ -24,6 +25,6 @@ export function generateToken(userId: string): string {
   )
 }
 
-export function verifyToken(token: string) {
-  return jwt.verify(token, getJwtSecret())
+export function verifyToken(token: string): AuthJwtPayload {
+  return jwt.verify(token, getJwtSecret()) as AuthJwtPayload
 }
