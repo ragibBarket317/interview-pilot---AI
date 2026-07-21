@@ -1,5 +1,5 @@
 import jwt, { SignOptions } from 'jsonwebtoken'
-import type { AuthJwtPayload } from '../types'
+import type { AuthJwtPayload } from '@/features/auth/types/index'
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET

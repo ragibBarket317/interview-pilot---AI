@@ -1,5 +1,8 @@
 import { prisma } from '@/lib/prisma/client'
-import type { LoginInput, RegisterInput } from '../schemas/auth.schema'
+import type {
+  LoginInput,
+  RegisterInput,
+} from '../../client/schemas/auth.schema'
 import { comparePassword, hashPassword } from '../utils/hash'
 import { generateToken } from '../utils/token'
 

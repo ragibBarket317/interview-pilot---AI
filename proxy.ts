@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { AUTH_COOKIE_NAME } from './features/auth/constants'
-import { verifyToken } from './features/auth/utils/token'
+import { verifyToken } from './features/auth/server/utils/token'
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value

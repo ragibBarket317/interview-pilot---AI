@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { loginSchema } from '@/features/auth/schemas/auth.schema'
-import { loginUser } from '@/features/auth/services/auth.service'
+import { loginSchema } from '@/features/auth/client/schemas/auth.schema'
+import { loginUser } from '@/features/auth/server/services/auth.service'
 import { AUTH_COOKIE_NAME } from '@/features/auth/constants'
 
 export async function POST(request: Request) {

@@ -1,6 +1,6 @@
 import { AUTH_COOKIE_NAME } from '@/features/auth/constants'
-import { getCurrentUser } from '@/features/auth/services/auth.service'
-import { verifyToken } from '@/features/auth/utils/token'
+import { getCurrentUser } from '@/features/auth/server/services/auth.service'
+import { verifyToken } from '@/features/auth/server/utils/token'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
