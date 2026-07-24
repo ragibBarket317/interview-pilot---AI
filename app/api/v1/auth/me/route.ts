@@ -21,7 +21,10 @@ export async function GET() {
 
     const user = await getCurrentUser(payload.userId)
 
-    return NextResponse.json({ success: true, user }, { status: 200 })
+    return NextResponse.json(
+      { success: true, message: 'User fetched successfully', data: user },
+      { status: 200 },
+    )
   } catch {
     return NextResponse.json(
       { success: false, message: 'unauthorized' },

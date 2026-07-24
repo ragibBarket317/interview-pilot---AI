@@ -18,3 +18,13 @@ export async function register(data: RegisterRequest): Promise<User> {
     body: JSON.stringify(data),
   })
 }
+
+export async function logout(): Promise<void> {
+  await apiClient<void>('/api/v1/auth/logout', {
+    method: 'POST',
+  })
+}
+
+export async function getCurrentUser(): Promise<User> {
+  return apiClient<User>('/api/v1/auth/me')
+}

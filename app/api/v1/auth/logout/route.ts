@@ -22,6 +22,7 @@ export async function POST() {
   //     path: '/',
   //     maxAge: 0,
   //   })
+
   response.cookies.delete(AUTH_COOKIE_NAME)
 
   return response

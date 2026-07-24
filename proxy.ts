@@ -1,46 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { AUTH_COOKIE_NAME } from './features/auth/constants'
-import { verifyToken } from './features/auth/server/utils/token'
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+
+import { AUTH_COOKIE_NAME, AUTH_ROUTES } from '@/features/auth/constants'
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value
 
   const { pathname } = request.nextUrl
 
-  const authRoutes = ['/login', '/register']
-  const protectedRoutes = ['/dashboard', '/profile', '/history', '/interview']
-  let isAuthenticated = false
+  const isAuthPage =
+    pathname === AUTH_ROUTES.LOGIN || pathname === AUTH_ROUTES.REGISTER
 
-  if (token) {
-    try {
-      verifyToken(token)
-      isAuthenticated = true
-    } catch {
-      isAuthenticated = false
-    }
+  const isProtectedPage = pathname.startsWith(AUTH_ROUTES.DASHBOARD)
+
+  if (!token && isProtectedPage) {
+    return NextResponse.redirect(new URL(AUTH_ROUTES.LOGIN, request.url))
   }
 
-  const isAuthRoute = authRoutes.includes(pathname)
-  const isProtectedRoute = protectedRoutes.includes(pathname)
-
-  if (isAuthRoute && isAuthenticated) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
-  }
-
-  if (isProtectedRoute && !isAuthenticated) {
-    return NextResponse.redirect(new URL('/login', request.url))
+  if (token && isAuthPage) {
+    return NextResponse.redirect(new URL(AUTH_ROUTES.DASHBOARD, request.url))
   }
 
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: [
-    '/login',
-    '/register',
-    '/dashboard/:path*',
-    '/profile/:path*',
-    '/history/:path*',
-    '/interview/:path*',
-  ],
+  matcher: ['/', '/dashboard/:path*', '/login', '/register'],
 }
